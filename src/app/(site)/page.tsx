@@ -1,0 +1,134 @@
+import Link from "next/link";
+import { property, smsHref, telHref } from "@/content/property";
+import { getActiveSpecial, getPublicUnits } from "@/lib/data";
+import { todayInTucson } from "@/lib/format";
+import { LeafMark, PhotoPlaceholder, SpecialBanner, UnitCard, unitOptions } from "@/components/site";
+import { ShowingForm } from "@/components/ShowingForm";
+
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const [units, special] = await Promise.all([getPublicUnits(), getActiveSpecial()]);
+
+  return (
+    <>
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-10 pb-14 md:grid-cols-2 md:pt-16 md:pb-20">
+          <div>
+            <p className="mb-4 text-sm font-semibold tracking-[0.2em] text-grove-600 uppercase">
+              Apartments in {property.city}, {property.state}
+            </p>
+            <h1 className="font-display text-5xl leading-[1.05] font-semibold tracking-tight text-grove-800 sm:text-6xl">
+              {property.tagline}
+            </h1>
+            <p className="mt-5 max-w-md text-lg text-muted">{property.intro}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="#apartments" className="btn-primary">See available apartments</Link>
+              <Link href="#showing" className="btn-ghost">Request a showing</Link>
+            </div>
+            {(telHref || smsHref) && (
+              <p className="mt-6 text-sm text-muted">
+                Questions? Call or text{" "}
+                <a href={telHref} className="font-semibold text-ink underline underline-offset-4">{property.phoneDisplay}</a>
+              </p>
+            )}
+          </div>
+          <div className="relative">
+            {property.heroImage ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={property.heroImage} alt={property.fullName} className="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-xl md:aspect-[4/5]" />
+            ) : (
+              <PhotoPlaceholder className="aspect-[4/3] rounded-[2rem] shadow-xl md:aspect-[4/5]" />
+            )}
+            {special && (
+              <div className="absolute right-[-1rem] -bottom-6 hidden w-72 rounded-2xl bg-white p-5 shadow-lg ring-1 ring-sand-200 md:block">
+                <p className="text-xs font-semibold tracking-[0.18em] text-clay-600 uppercase">Move-in special</p>
+                <p className="mt-1 font-display text-xl leading-snug font-semibold">{special.headline}</p>
+                <Link href="#showing" className="mt-2 inline-block text-sm font-semibold text-grove-700 underline underline-offset-4">
+                  Request a showing
+                </Link>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {special && <div className="md:mt-6"><SpecialBanner special={special} /></div>}
+
+      {/* Apartments */}
+      <section id="apartments" className="scroll-mt-20 py-16">
+        <div className="mx-auto max-w-6xl px-5">
+          <SectionTitle eyebrow="Find your next home" title="Available apartments" />
+          {units.length > 0 ? (
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {units.map((u) => <UnitCard key={u.id} unit={u} />)}
+            </div>
+          ) : (
+            <div className="mt-8 rounded-3xl border border-dashed border-sand-300 bg-white p-8 text-center">
+              <p className="font-display text-xl">New availability is coming soon.</p>
+              <p className="mt-2 text-muted">Request a showing below and we will reach out when the right apartment opens up.</p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Amenities */}
+      <section id="amenities" className="scroll-mt-20 bg-white py-16">
+        <div className="mx-auto max-w-6xl px-5">
+          <SectionTitle eyebrow="Living here" title="A comfortable place to come home to" />
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {property.amenities.map((a) => (
+              <div key={a.title} className="rounded-3xl bg-sand-50 p-6">
+                <LeafMark className="h-7 w-7 text-grove-600" />
+                <h3 className="mt-4 font-display text-lg font-semibold">{a.title}</h3>
+                <p className="mt-1 text-sm text-muted">{a.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How it works + form */}
+      <section id="showing" className="scroll-mt-20 py-16">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-2">
+          <div>
+            <SectionTitle eyebrow="Ready to take a look?" title="Let's find a time that works" />
+            <ol className="mt-8 space-y-6">
+              {[
+                ["Tell us about you", "Name, mobile number, and when you'd like to move in. It takes 30 seconds."],
+                ["Pick a showing time", "Right after you submit, choose a time that fits your schedule."],
+                ["Tour and apply", "Meet our on-site manager, see the apartment, and apply if it feels like home."],
+              ].map(([t, b], i) => (
+                <li key={t} className="flex gap-4">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-grove-700 font-semibold text-white">{i + 1}</span>
+                  <div>
+                    <p className="font-semibold">{t}</p>
+                    <p className="text-sm text-muted">{b}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-sand-200 sm:p-8">
+            {special && (
+              <p className="mb-5 rounded-xl bg-clay-50 px-4 py-3 text-sm text-clay-600">
+                <strong>Current special:</strong> {special.headline}
+              </p>
+            )}
+            <ShowingForm units={unitOptions(units)} minDate={todayInTucson()} />
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function SectionTitle({ eyebrow, title }: { eyebrow: string; title: string }) {
+  return (
+    <div>
+      <p className="text-sm font-semibold tracking-[0.2em] text-grove-600 uppercase">{eyebrow}</p>
+      <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-grove-800 sm:text-4xl">{title}</h2>
+    </div>
+  );
+}

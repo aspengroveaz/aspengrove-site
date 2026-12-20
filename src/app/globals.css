@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --color-sand-50: #fbf8f3;
+  --color-sand-100: #f5efe5;
+  --color-sand-200: #ebe1d0;
+  --color-sand-300: #dccbb0;
+  --color-ink: #1f2a24;
+  --color-muted: #5d665f;
+  --color-grove-50: #eef3ef;
+  --color-grove-100: #d8e4dc;
+  --color-grove-600: #3d6650;
+  --color-grove-700: #2f5240;
+  --color-grove-800: #243f31;
+  --color-clay-50: #fbf0ea;
+  --color-clay-100: #f6dccd;
+  --color-clay-500: #c4683f;
+  --color-clay-600: #a9532d;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-sand-50);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Shared form look (public form and admin) */
+@utility field {
+  @apply block w-full rounded-xl border border-sand-300 bg-white px-4 py-3 text-base text-ink
+    placeholder:text-muted/60 focus:border-grove-600 focus:ring-2 focus:ring-grove-600/20 focus:outline-none;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-ink;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold
+    transition-colors disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-grove-700 text-white hover:bg-grove-800;
+}
+@utility btn-accent {
+  @apply btn bg-clay-500 text-white hover:bg-clay-600;
+}
+@utility btn-ghost {
+  @apply btn border border-sand-300 bg-white text-ink hover:bg-sand-100;
+}
