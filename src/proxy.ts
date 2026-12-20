@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import { supabasePublishableKey, supabaseUrl } from "@/lib/env";
 import {
   ATTR_COOKIE, ATTR_MAX_AGE, clip, encodeAttr, sourceFromReferrer, type Attribution,
 } from "@/lib/attribution";
@@ -32,8 +33,8 @@ export async function proxy(request: NextRequest) {
 
 // Keeps team members' login cookies fresh (pattern from @supabase/ssr).
 async function refreshAdminSession(request: NextRequest) {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_PUBLISHABLE_KEY;
+  const url = supabaseUrl();
+  const key = supabasePublishableKey();
   let response = NextResponse.next({ request });
   if (!url || !key) return response;
 
@@ -48,7 +49,11 @@ async function refreshAdminSession(request: NextRequest) {
       },
     },
   });
-  await supabase.auth.getClaims();
+  try {
+    await supabase.auth.getClaims();
+  } catch (e) {
+    console.error("[proxy] session refresh failed", e);
+  }
   return response;
 }
 

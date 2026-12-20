@@ -4,9 +4,11 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-const url = process.env.SUPABASE_URL;
-const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY;
-const secretKey = process.env.SUPABASE_SECRET_KEY;
+import { supabasePublishableKey, supabaseSecretKey, supabaseUrl } from "./env";
+
+const url = supabaseUrl();
+const publishableKey = supabasePublishableKey();
+const secretKey = supabaseSecretKey();
 
 /** True when Supabase is not configured: the site shows sample data (local preview only). */
 export const DEMO_MODE = !url || !publishableKey || !secretKey;

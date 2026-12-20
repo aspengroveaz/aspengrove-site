@@ -14,7 +14,10 @@ export async function getPublicUnits(): Promise<Unit[]> {
     .neq("status", "leased")
     .order("sort_order")
     .order("rent");
-  if (error) throw error;
+  if (error) {
+    console.error("[data] could not load units", error);
+    return [];
+  }
   return data as Unit[];
 }
 
@@ -32,7 +35,8 @@ export async function getPublicUnit(slug: string): Promise<Unit | null> {
 /** The special currently shown on the site, if any. */
 export async function getActiveSpecial(): Promise<Special | null> {
   if (DEMO_MODE) return demoSpecial;
-  const { data } = await db().from("specials").select("*").eq("is_active", true).maybeSingle();
+  const { data, error } = await db().from("specials").select("*").eq("is_active", true).maybeSingle();
+  if (error) console.error("[data] could not load special", error);
   const s = data as Special | null;
   if (!s) return null;
   if (s.ends_on && s.ends_on < todayInTucson()) return null;
