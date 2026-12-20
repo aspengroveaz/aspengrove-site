@@ -96,14 +96,45 @@ export async function saveUnit(form: FormData) {
   redirect(`/admin/units/${savedId}?saved=1`);
 }
 
+// Copy a unit (details, features and photos) as a hidden draft, then open it.
+export async function duplicateUnit(form: FormData) {
+  await guard();
+  const id = str(form, "id");
+  if (!isId(id)) return;
+  const { data: src } = await db().from("units").select("*").eq("id", id).single().throwOnError();
+  const name = `${src.name} (copy)`;
+  const { data } = await db()
+    .from("units")
+    .insert({
+      name,
+      slug: `${slugify(name) || "unit"}-${Date.now().toString(36)}`,
+      beds: src.beds,
+      baths: src.baths,
+      sqft: src.sqft,
+      rent: src.rent,
+      deposit: src.deposit,
+      available_on: src.available_on,
+      status: src.status === "leased" ? "available" : src.status,
+      is_public: false,
+      description: src.description,
+      features: src.features,
+      photos: src.photos,
+      sort_order: src.sort_order,
+    })
+    .select("id")
+    .single()
+    .throwOnError();
+  revalidatePath("/admin/units");
+  redirect(`/admin/units/${data.id}?copied=1`);
+}
+
 export async function deleteUnit(form: FormData) {
   await guard();
   const id = str(form, "id");
   if (!isId(id) || form.get("confirm") !== "on") return;
   const { data } = await db().from("units").select("photos").eq("id", id).single();
-  const paths = ((data?.photos ?? []) as string[]).map(storagePath).filter(Boolean) as string[];
-  if (paths.length) await db().storage.from(BUCKET).remove(paths);
   await db().from("units").delete().eq("id", id).throwOnError();
+  await removeUnusedPhotos((data?.photos ?? []) as string[]);
   revalidatePath("/", "layout");
   redirect("/admin/units");
 }
@@ -142,11 +173,20 @@ export async function changeUnitPhoto(form: FormData) {
   if (op === "cover") photos = [url, ...photos.filter((p) => p !== url)];
   if (op === "remove") {
     photos = photos.filter((p) => p !== url);
-    const path = storagePath(url);
-    if (path) await db().storage.from(BUCKET).remove([path]);
   }
   await db().from("units").update({ photos }).eq("id", id).throwOnError();
+  if (op === "remove") await removeUnusedPhotos([url]);
   revalidatePath("/", "layout");
+}
+
+// Copies share photo files, so delete a file only once no unit uses it.
+async function removeUnusedPhotos(urls: string[]) {
+  for (const url of urls) {
+    const path = storagePath(url);
+    if (!path) continue;
+    const { count } = await db().from("units").select("id", { count: "exact", head: true }).contains("photos", [url]);
+    if (count === 0) await db().storage.from(BUCKET).remove([path]);
+  }
 }
 
 function storagePath(url: string) {

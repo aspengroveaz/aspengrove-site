@@ -2,19 +2,32 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getUnit } from "@/lib/admin-data";
 import { PhotoUploader } from "@/components/PhotoUploader";
-import { changeUnitPhoto, deleteUnit, saveUnit } from "../../../actions";
+import { changeUnitPhoto, deleteUnit, duplicateUnit, saveUnit } from "../../../actions";
 
 export default async function UnitEditPage({ params, searchParams }: PageProps<"/admin/units/[id]">) {
   const { id } = await params;
-  const saved = (await searchParams).saved;
+  const { saved, copied } = await searchParams;
   const unit = id === "new" ? null : await getUnit(id);
   if (id !== "new" && !unit) notFound();
 
   return (
     <div className="space-y-5">
       <Link href="/admin/units" className="text-sm text-muted hover:text-ink">← Units</Link>
-      <h1 className="font-display text-2xl font-semibold">{unit ? unit.name : "New unit"}</h1>
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="font-display text-2xl font-semibold">{unit ? unit.name : "New unit"}</h1>
+        {unit && (
+          <form action={duplicateUnit}>
+            <input type="hidden" name="id" value={unit.id} />
+            <button className="btn-ghost px-4 py-2 text-sm">Duplicate</button>
+          </form>
+        )}
+      </div>
       {saved && <p className="rounded-xl bg-grove-50 px-4 py-2 text-sm text-grove-800">Saved.</p>}
+      {copied && (
+        <p className="rounded-xl bg-grove-50 px-4 py-2 text-sm text-grove-800">
+          Copy made. It&apos;s hidden from the website until you rename it, check the details, tick “Show on website” and save.
+        </p>
+      )}
 
       <form action={saveUnit} className="space-y-4 rounded-2xl bg-white p-5 ring-1 ring-sand-200">
         <input type="hidden" name="id" value={unit?.id ?? ""} />
