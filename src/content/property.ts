@@ -18,7 +18,7 @@ export const property = {
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL?.trim() || "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Xy3ARNLEkEiLH-af39oze9UdhHvprEaKD5Z70HtsPag9LBfhWzKUGxdkwJAYf7WBVmL7zOEm5", // Yolanda's booking page (from Andrew 12/20; short link calendar.app.google/yK9yvxJap7yBfXJ59)
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://aspengroveaz.com",
   // Optional: drop a photo at public/photos/hero.jpg and set this to "/photos/hero.jpg"
-  heroImage: "/photos/hero.jpg" as string, // pool from above, Andrew's pick 12/20
+  heroImage: "/photos/hero.jpg" as string, // tree-lined street view, Andrew's pick 12/20
 
   tagline: "A better place to call home.",
   intro:
@@ -45,13 +45,12 @@ export const property = {
     "Near a major bus line", // [L]
     "Section 8 welcome", // [L] TODO(launch): confirm
   ],
-  // Home gallery: Andrew's five picks, 12/20 (only the first five ever show). The pool is
-  // the hero photo, so here it sits fourth instead of repeating right under the hero.
+  // Home gallery: Andrew's five picks, 12/20 (only the first five ever show). Pool leads.
   gallery: [
+    { src: "/photos/gallery/pool-above.jpg", alt: "The pool in the central courtyard, seen from an upstairs balcony" },
     { src: "/photos/gallery/courtyard-bbq.jpg", alt: "Shaded courtyard with barbecue grill and picnic area" },
     { src: "/photos/gallery/kitchen-blue.jpg", alt: "Kitchen with full-size refrigerator and range" },
     { src: "/photos/gallery/living-room-carpet.jpg", alt: "Bright, open living room" },
-    { src: "/photos/gallery/pool-above.jpg", alt: "The pool in the central courtyard, seen from an upstairs balcony" },
     { src: "/photos/gallery/exterior-street.jpg", alt: "Tree-lined parking and buildings from the street" },
   ] as { src: string; alt: string }[],
   // Floor plans, for reference when adding units in /admin (sources disagree on size):
