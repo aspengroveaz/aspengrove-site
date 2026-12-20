@@ -14,7 +14,7 @@ The leasing site for Aspen Grove Apartments (Tucson, AZ) at **aspengroveaz.com**
 Not in v1 on purpose: automated texting (Google Voice has no API), A/B testing, and tenant or lease
 management (that stays in Google Drive). The database leaves room to add them later.
 
-Stack: Next.js 16 · Supabase (database, team logins, photo storage) · Vercel (hosting) · Gmail SMTP
+Stack: Next.js 16 · Supabase (database, team logins, photo storage) · Netlify (hosting, free plan) · Gmail SMTP
 (alert emails).
 
 ---
@@ -45,11 +45,18 @@ Stack: Next.js 16 · Supabase (database, team logins, photo storage) · Vercel (
    copy the `src="..."` address from the code. Use it as `NEXT_PUBLIC_BOOKING_URL`.
    Yolanda changes her hours in Google Calendar any time; the site picks it up automatically.
 
-### 4. Vercel: hosting
-Launching on the free Hobby plan (Andrew's choice, 12/20). If Vercel ever flags the project as
-commercial use, upgrade the team to Pro in Settings → Billing; nothing in the code changes.
-1. Sign in at vercel.com with GitHub and **Add New → Project →** import `aspengrove-site`.
-2. Add the environment variables below (Settings → Environment Variables), then **Deploy**.
+### 4. Netlify: hosting (free plan)
+Netlify's free plan allows business sites but can't connect to a *private organization* GitHub repo,
+so the repo is either public or deployed by a GitHub Action (see the PR thread for which).
+1. Sign up at netlify.com with GitHub.
+2. **Add new project → Import an existing project → GitHub →** pick `aspengrove-site`.
+   Netlify reads `netlify.toml`; leave the build settings as they are.
+3. **Project configuration → Environment variables:** add the variables below, then **Deploys → Trigger deploy**.
+4. Previews: every pull request gets its own preview link automatically. To preview a branch, add it under
+   **Project configuration → Build & deploy → Branches and deploy contexts → Branch deploys**.
+
+The free plan has 300 credits a month; a small leasing site uses a fraction of that. If it ever runs out,
+Netlify pauses the site until the next month rather than charging, and emails at 50/75/100%.
 
 | Variable | Value |
 | --- | --- |
@@ -68,8 +75,8 @@ commercial use, upgrade the team to Pro in Settings → Billing; nothing in the 
 `NEXT_PUBLIC_*` values are baked in when the site builds: after changing one, redeploy.
 
 ### 5. Domain: aspengroveaz.com
-1. Vercel project → **Settings → Domains →** add `aspengroveaz.com` and `www.aspengroveaz.com`.
-2. Vercel shows the DNS records to create (an `A` record for the bare domain and a `CNAME` for `www`).
+1. Netlify project → **Domain management → Add a domain →** `aspengroveaz.com` (it adds `www` too).
+2. Netlify shows the DNS records to create (usually an `A` record for the bare domain and a `CNAME` for `www`).
    Add them where the domain's DNS is managed (Google Domains moved to Squarespace; check there or
    at the registrar). **Leave the MX and other Google Workspace records alone** so email keeps working.
 3. HTTPS turns on automatically once DNS has updated (minutes to a few hours).
