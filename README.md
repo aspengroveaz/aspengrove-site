@@ -51,7 +51,7 @@ so the repo is either public or deployed by a GitHub Action (see the PR thread f
 1. Sign up at netlify.com with GitHub.
 2. **Add new project → Import an existing project → GitHub →** pick `aspengrove-site`.
    Netlify reads `netlify.toml`; leave the build settings as they are.
-3. **Project configuration → Environment variables:** add the variables below, then **Deploys → Trigger deploy**.
+3. **Project configuration → Environment variables:** add the variables below. To redeploy after changing them, push any commit to the deployed branch (or use **Deploys → Trigger deploy** if your Netlify view shows it).
 4. Previews: every pull request gets its own preview link automatically. To preview a branch, add it under
    **Project configuration → Build & deploy → Branches and deploy contexts → Branch deploys**.
 
