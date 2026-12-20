@@ -39,12 +39,12 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           <div className="relative">
             {property.heroImage ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={property.heroImage} alt={property.fullName} className="aspect-[4/3] w-full rounded-[2rem] object-cover object-[50%_45%] shadow-xl" />
+              <img src={property.heroImage} alt={property.fullName} className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-xl" />
             ) : (
               <PhotoPlaceholder className="aspect-[4/3] rounded-[2rem] shadow-xl md:aspect-[4/5]" />
             )}
             {special && (
-              <div className="absolute right-[-1rem] -bottom-6 hidden w-72 rounded-2xl bg-white p-5 shadow-lg ring-1 ring-sand-200 md:block">
+              <div className="absolute right-[-1rem] -top-6 hidden w-72 rounded-2xl bg-white p-5 shadow-lg ring-1 ring-sand-200 md:block">
                 <p className="text-xs font-semibold tracking-[0.18em] text-clay-600 uppercase">Move-in special</p>
                 <p className="mt-1 font-display text-xl leading-snug font-semibold">{special.headline}</p>
                 <JumpLink href="#showing" className="mt-2 inline-block text-sm font-semibold text-grove-700 underline underline-offset-4">
