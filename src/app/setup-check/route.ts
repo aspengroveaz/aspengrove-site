@@ -1,3 +1,4 @@
+import { property } from "@/content/property";
 import { createClient } from "@supabase/supabase-js";
 import { supabasePublishableKey, supabaseSecretKey, supabaseUrl } from "@/lib/env";
 import { emailConfigured } from "@/lib/email";
@@ -42,7 +43,7 @@ export async function GET() {
   ok(admins.length > 0, `ADMIN_EMAILS lists ${admins.length} team member(s)`, "add the team's emails, comma separated");
   ok(emailConfigured(), "lead alert email (SMTP) is set up", "optional for now: add SMTP_* variables to get lead emails");
   ok(Boolean(process.env.LEAD_ALERT_EMAILS), "LEAD_ALERT_EMAILS is set", "optional for now: who gets new-lead emails");
-  ok(Boolean(process.env.NEXT_PUBLIC_BOOKING_URL), "NEXT_PUBLIC_BOOKING_URL (showing calendar) is set", "optional for now: Yolanda's booking page link");
+  ok(Boolean(property.bookingUrl), "showing calendar link is set", "add NEXT_PUBLIC_BOOKING_URL (Yolanda's booking page link)");
 
   return new Response(`Aspen Grove site setup check\n\n${lines.join("\n")}\n`, {
     headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },

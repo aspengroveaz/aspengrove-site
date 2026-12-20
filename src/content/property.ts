@@ -15,7 +15,7 @@ export const property = {
   phoneDisplay: phoneDigits.length === 10
     ? `(${phoneDigits.slice(0, 3)}) ${phoneDigits.slice(3, 6)}-${phoneDigits.slice(6)}`
     : "",
-  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "",
+  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL?.trim() || "https://calendar.app.google/yK9yvxJap7yBfXJ59", // Yolanda's booking page (from Andrew 12/20)
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://aspengroveaz.com",
   // Optional: drop a photo at public/photos/hero.jpg and set this to "/photos/hero.jpg"
   heroImage: "/photos/hero.jpg" as string, // exterior photo from Andrew, 12/20
