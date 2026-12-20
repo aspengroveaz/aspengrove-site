@@ -163,9 +163,17 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           </div>
           <div className="rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-sand-200 sm:p-8">
             {special && (
-              <p className="mb-5 rounded-xl bg-clay-50 px-4 py-3 text-sm text-clay-600">
-                <strong>Current special:</strong> {special.headline}
-              </p>
+              <div className="mb-6 flex items-center gap-3 rounded-2xl border-2 border-[#16a34a] bg-white px-4 py-3 shadow-[0_0_0_4px_rgba(22,163,74,0.12)]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#16a34a] text-white" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4.5 10.5l3.5 3.5 7.5-8" />
+                  </svg>
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-bold tracking-[0.14em] text-[#15803d] uppercase">Special applied</p>
+                  <p className="font-display text-lg leading-snug font-semibold text-ink">{special.headline}</p>
+                </div>
+              </div>
             )}
             <ShowingForm key={typeof unit === "string" ? unit : ""} units={unitOptions(units)} defaultUnitId={typeof unit === "string" ? unit : ""} minDate={todayInTucson()} />
           </div>
