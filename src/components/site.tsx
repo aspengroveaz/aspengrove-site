@@ -147,21 +147,25 @@ export function PhotoPlaceholder({ label, className = "" }: { label?: string; cl
 
 export function UnitCard({ unit }: { unit: Unit }) {
   const cover = unit.photos[0];
-  const href = `/?unit=${unit.id}#showing`;
-  const hasDetails = Boolean(unit.description) || unit.features.length > 0;
+  const page = `/units/${unit.slug}`;
   return (
-    <div className="group flex flex-col overflow-hidden rounded-3xl border border-sand-200 bg-white shadow-sm transition hover:shadow-md">
-      <JumpLink href={href} className="block">
+    <div className="group flex flex-col overflow-hidden rounded-3xl border border-sand-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+      <Link href={page} className="relative block">
         {cover ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={cover} alt={unit.name} className="aspect-[4/3] w-full object-cover" loading="lazy" />
         ) : (
           <PhotoPlaceholder label="Photos coming soon" className="aspect-[4/3]" />
         )}
-      </JumpLink>
+        {unit.photos.length > 1 && (
+          <span className="absolute right-3 bottom-3 rounded-full bg-ink/70 px-3 py-1 text-xs font-semibold text-white">
+            {unit.photos.length} photos
+          </span>
+        )}
+      </Link>
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-baseline justify-between gap-3">
-          <h3 className="font-display text-xl font-semibold">{unit.name}</h3>
+          <h3 className="font-display text-xl font-semibold"><Link href={page} className="hover:underline">{unit.name}</Link></h3>
           {unit.rent != null && (
             <p className="text-lg font-semibold text-grove-700">
               {money(unit.rent)}<span className="text-sm font-normal text-muted">/mo</span>
@@ -172,22 +176,12 @@ export function UnitCard({ unit }: { unit: Unit }) {
           {bedsLabel(unit.beds)} · {bathsLabel(unit.baths)}
           {unit.sqft ? ` · ${unit.sqft.toLocaleString()} sq ft` : ""}
         </p>
-        {hasDetails && (
-          <details className="mt-3 text-sm">
-            <summary className="cursor-pointer font-semibold text-grove-700">See details</summary>
-            {unit.description && <p className="mt-2 leading-relaxed whitespace-pre-line text-muted">{unit.description}</p>}
-            {unit.features.length > 0 && (
-              <ul className="mt-2 space-y-1">
-                {unit.features.map((f, i) => <li key={i}><FeatureText text={f} /></li>)}
-              </ul>
-            )}
-          </details>
-        )}
-        <div className="mt-auto flex items-center justify-between pt-4">
-          <span className="rounded-full bg-grove-50 px-3 py-1 text-xs font-semibold text-grove-700">
-            {availabilityLabel(unit)}
-          </span>
-          <JumpLink href={href} className="text-sm font-semibold text-clay-600 hover:underline">Request a showing →</JumpLink>
+        <span className="mt-3 self-start rounded-full bg-grove-50 px-3 py-1 text-xs font-semibold text-grove-700">
+          {availabilityLabel(unit)}
+        </span>
+        <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
+          <Link href={page} className="btn-ghost px-3 py-2 text-sm">See details</Link>
+          <JumpLink href={`/?unit=${unit.id}#showing`} className="btn-accent px-3 py-2 text-sm">Request a showing</JumpLink>
         </div>
       </div>
     </div>

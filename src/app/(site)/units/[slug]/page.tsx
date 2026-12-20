@@ -5,6 +5,7 @@ import { getActiveSpecial, getPublicUnit, getPublicUnits } from "@/lib/data";
 import { availabilityLabel, bathsLabel, bedsLabel, money, todayInTucson } from "@/lib/format";
 import { PhotoPlaceholder, unitOptions, FeatureText } from "@/components/site";
 import { ShowingForm } from "@/components/ShowingForm";
+import { UnitPhotoStrip } from "@/components/Gallery";
 
 export const dynamic = "force-dynamic";
 
@@ -28,13 +29,10 @@ export default async function UnitPage({ params }: PageProps<"/units/[slug]">) {
     <div className="mx-auto max-w-6xl px-5 py-8">
       <Link href="/#apartments" className="text-sm font-medium text-muted hover:text-ink">← All apartments</Link>
 
-      {/* Photos: swipe on phones */}
-      <div className="mt-4 -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0">
+      {/* Photos: swipe on phones, tap for full screen */}
+      <div className="mt-4">
         {unit.photos.length > 0 ? (
-          unit.photos.map((src, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={src} src={src} alt={`${unit.name} photo ${i + 1}`} className="aspect-[4/3] w-[85%] shrink-0 snap-center rounded-3xl object-cover sm:w-[48%]" />
-          ))
+          <UnitPhotoStrip name={unit.name} photos={unit.photos} />
         ) : (
           <PhotoPlaceholder label="Photos coming soon" className="aspect-[16/9] w-full rounded-3xl" />
         )}
