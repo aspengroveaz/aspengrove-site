@@ -1,7 +1,8 @@
 // Everything the public site says about the property lives here.
 // Edit this file to change wording. Only list facts you have confirmed.
 
-const phoneDigits = (process.env.NEXT_PUBLIC_PROPERTY_PHONE ?? "").replace(/\D/g, "");
+// Google Voice number (from Andrew). NEXT_PUBLIC_PROPERTY_PHONE overrides it.
+const phoneDigits = (process.env.NEXT_PUBLIC_PROPERTY_PHONE || "5202227182").replace(/\D/g, "");
 
 export const property = {
   name: "Aspen Grove",
@@ -17,7 +18,7 @@ export const property = {
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://aspengroveaz.com",
   // Optional: drop a photo at public/photos/hero.jpg and set this to "/photos/hero.jpg"
-  heroImage: "" as string,
+  heroImage: "/photos/hero.jpg" as string, // exterior photo from Andrew, 12/20
 
   tagline: "A better place to call home.",
   intro:
@@ -37,11 +38,14 @@ export const property = {
     { title: "Manager on site", body: "Your property manager lives here, so help is close by." }, // [A]
   ],
   // Floor plans, for reference when adding units in /admin (sources disagree on size):
-  //   8 studios: 330 sf [S] / 427 sf [L], recent asks $695-$775
-  //   12 one-bed/1 bath: 509 sf [S] / 625 sf [L], recent asks $695-$925
-  //   8 two-bed/1 bath: 676 sf [S] / 737-757 sf [L], recent asks $949-$1,195
+  //   8 studios: 330 sf, recent asks $695-$775
+  //   12 one-bed/1 bath: 509 sf, recent asks $695-$925
+  //   8 two-bed/1 bath: 676 sf, recent asks $949-$1,195
+  //   Sizes from the property map Andrew shared (matches [S]); listings [L] overstated them.
+  //   Most units have a 40-50 sf balcony; the pool is in the central courtyard.
   //   28 units, 2 stories, built 1980 [S]; unit addresses run 1501-1525 S Woodland, A/B [L]
   // Other listing claims not shown yet (confirm before adding):
+  //   balconies are on the property map, so they can be added once confirmed per unit;
   //   wifi included [L, Zumper and one Apartments.com unit only]; "certified crime free by Tucson PD" [L];
   //   $30 amenity fee and a parking fee [L, ForRent]; balconies/patios, ceiling fans, tile floors,
   //   walk-in closets, courtyard, picnic area [S]; washer/dryer hookups [L, one unit].

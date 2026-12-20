@@ -37,7 +37,7 @@ export default async function Home() {
           <div className="relative">
             {property.heroImage ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={property.heroImage} alt={property.fullName} className="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-xl md:aspect-[4/5]" />
+              <img src={property.heroImage} alt={property.fullName} className="aspect-[4/3] w-full rounded-[2rem] object-cover object-[50%_45%] shadow-xl" />
             ) : (
               <PhotoPlaceholder className="aspect-[4/3] rounded-[2rem] shadow-xl md:aspect-[4/5]" />
             )}
