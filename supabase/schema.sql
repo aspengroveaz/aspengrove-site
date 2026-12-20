@@ -105,3 +105,11 @@ alter table lead_activity enable row level security;
 insert into storage.buckets (id, name, public)
 values ('unit-photos', 'unit-photos', true)
 on conflict (id) do nothing;
+
+-- Let the server's secret key (service_role) use the tables. Supabase adds these
+-- automatically only if "Grant API access to new tables" was on when the
+-- project was created. The public keys (anon, authenticated) get nothing.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on units, specials, leads, lead_activity to service_role;
+revoke all on units, specials, leads, lead_activity from anon, authenticated;
+notify pgrst, 'reload schema';

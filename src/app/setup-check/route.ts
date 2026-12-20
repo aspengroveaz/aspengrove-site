@@ -27,8 +27,12 @@ export async function GET() {
   if (url && secret) {
     const db = createClient(url, secret, { auth: { persistSession: false } });
     for (const table of ["units", "specials", "leads", "lead_activity"]) {
-      const { error } = await db.from(table).select("id", { head: true, count: "exact" });
-      ok(!error, `database table "${table}" is reachable`, error ? `${error.message} (did supabase/schema.sql run?)` : "");
+      const { error, status } = await db.from(table).select("id").limit(1);
+      const detail = error ? [error.code, error.message].filter(Boolean).join(" ") || `HTTP ${status}` : "";
+      const hint = error?.code === "42501" || status === 401 || status === 403
+        ? "the database blocks the site's key: run the GRANT lines at the end of supabase/schema.sql"
+        : "did supabase/schema.sql run?";
+      ok(!error, `database table "${table}" is reachable`, error ? `${detail} (${hint})` : "");
     }
     const { data: buckets, error: bErr } = await db.storage.listBuckets();
     ok(!bErr && Boolean(buckets?.some((b) => b.id === "unit-photos")), 'photo storage bucket "unit-photos" exists', "re-run supabase/schema.sql");
