@@ -5,7 +5,9 @@ import { useEffect, useRef, useState } from "react";
 type Photo = { src: string; alt: string };
 
 /** Photo grid; tap any photo to open a full-screen viewer you can swipe/arrow through. */
-export function Gallery({ photos }: { photos: Photo[] }) {
+export function Gallery({ photos: all }: { photos: Photo[] }) {
+  // Only the best five, on purpose: no "view all" link to pull people away from booking.
+  const photos = all.slice(0, 5);
   const [open, setOpen] = useState<number | null>(null);
   const strip = useRef<HTMLDivElement>(null);
 
@@ -15,8 +17,6 @@ export function Gallery({ photos }: { photos: Photo[] }) {
     if (open == null || !el) return;
     if (Math.round(el.scrollLeft / el.clientWidth) !== open) el.scrollLeft = el.clientWidth * open;
   }, [open]);
-  const shown = photos.slice(0, 5);
-  const extra = photos.length - shown.length;
 
   useEffect(() => {
     if (open == null) return;
@@ -36,7 +36,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
   return (
     <>
       <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:grid-rows-2">
-        {shown.map((p, i) => (
+        {photos.map((p, i) => (
           <button
             key={p.src}
             type="button"
@@ -45,19 +45,9 @@ export function Gallery({ photos }: { photos: Photo[] }) {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover transition hover:scale-[1.03]" />
-            {i === shown.length - 1 && extra > 0 && (
-              <span className="absolute inset-0 flex items-center justify-center bg-ink/50 text-lg font-semibold text-white">
-                +{extra} photos
-              </span>
-            )}
           </button>
         ))}
       </div>
-      {photos.length > 1 && (
-        <button type="button" onClick={() => setOpen(0)} className="btn-ghost mt-4">
-          View all {photos.length} photos
-        </button>
-      )}
 
       {open != null && (
         <div className="fixed inset-0 z-50 flex flex-col bg-ink/95" role="dialog" aria-label="Photo viewer">
