@@ -51,7 +51,7 @@ export const property = {
     { src: "/photos/gallery/courtyard-bbq.jpg", alt: "Shaded courtyard with barbecue grill and picnic area" },
     { src: "/photos/gallery/kitchen-blue.jpg", alt: "Kitchen with full-size refrigerator and range" },
     { src: "/photos/gallery/living-room-carpet.jpg", alt: "Bright, open living room" },
-    { src: "/photos/gallery/exterior-street.jpg", alt: "Tree-lined parking and buildings from the street" },
+    { src: "/photos/gallery/storage.jpg", alt: "Additional storage units on site" },
   ] as { src: string; alt: string }[],
   // Floor plans, for reference when adding units in /admin (sources disagree on size):
   //   8 studios: 330 sf, recent asks $695-$775
