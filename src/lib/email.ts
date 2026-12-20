@@ -15,7 +15,7 @@ export async function sendEmail(opts: { to: string[]; subject: string; text: str
     host: process.env.SMTP_HOST,
     port,
     secure: port === 465,
-    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+    auth: { user: process.env.SMTP_USER?.trim(), pass: process.env.SMTP_PASS?.replace(/\s+/g, "") },
   });
   await transport.sendMail({
     from: process.env.ALERT_FROM ?? process.env.SMTP_USER,
