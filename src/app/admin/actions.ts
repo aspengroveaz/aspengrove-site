@@ -179,6 +179,19 @@ export async function changeUnitPhoto(form: FormData) {
   revalidatePath("/", "layout");
 }
 
+// Save a new photo order from drag-and-drop. Only reorders: the set of photos must match.
+export async function reorderUnitPhotos(id: string, order: string[]) {
+  await guard();
+  if (!isId(id)) return { ok: false };
+  const { data } = await db().from("units").select("photos").eq("id", id).single();
+  const current = (data?.photos ?? []) as string[];
+  const same = order.length === current.length && [...order].sort().join("\n") === [...current].sort().join("\n");
+  if (!same) return { ok: false };
+  await db().from("units").update({ photos: order }).eq("id", id).throwOnError();
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
 // Copies share photo files, so delete a file only once no unit uses it.
 async function removeUnusedPhotos(urls: string[]) {
   for (const url of urls) {

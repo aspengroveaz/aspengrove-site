@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getUnit } from "@/lib/admin-data";
 import { PhotoUploader } from "@/components/PhotoUploader";
-import { changeUnitPhoto, deleteUnit, duplicateUnit, saveUnit } from "../../../actions";
+import { PhotoGrid } from "@/components/PhotoGrid";
+import { deleteUnit, duplicateUnit, saveUnit } from "../../../actions";
 
 export default async function UnitEditPage({ params, searchParams }: PageProps<"/admin/units/[id]">) {
   const { id } = await params;
@@ -63,19 +64,8 @@ export default async function UnitEditPage({ params, searchParams }: PageProps<"
       {unit && (
         <section className="rounded-2xl bg-white p-5 ring-1 ring-sand-200">
           <h2 className="font-semibold">Photos</h2>
-          <p className="mb-3 text-sm text-muted">The first photo is the cover. Bright, tidy, real photos get the most showings.</p>
-          <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {unit.photos.map((p, i) => (
-              <div key={p} className="overflow-hidden rounded-xl ring-1 ring-sand-200">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p} alt="" className="aspect-[4/3] w-full object-cover" />
-                <div className="flex text-xs">
-                  {i > 0 && <PhotoBtn id={unit.id} url={p} op="cover" label="Make cover" />}
-                  <PhotoBtn id={unit.id} url={p} op="remove" label="Remove" />
-                </div>
-              </div>
-            ))}
-          </div>
+          <p className="text-sm text-muted">The first photo is the cover. Bright, tidy, real photos get the most showings.</p>
+          <PhotoGrid key={[...unit.photos].sort().join("|")} unitId={unit.id} photos={unit.photos} />
           <PhotoUploader unitId={unit.id} />
         </section>
       )}
@@ -100,16 +90,5 @@ function F({ label, hint, children }: { label: string; hint?: string; children: 
       <span className="label">{label} {hint && <span className="font-normal text-muted">({hint})</span>}</span>
       {children}
     </label>
-  );
-}
-
-function PhotoBtn({ id, url, op, label }: { id: string; url: string; op: string; label: string }) {
-  return (
-    <form action={changeUnitPhoto} className="flex-1">
-      <input type="hidden" name="id" value={id} />
-      <input type="hidden" name="url" value={url} />
-      <input type="hidden" name="op" value={op} />
-      <button className="w-full py-2 hover:bg-sand-100">{label}</button>
-    </form>
   );
 }
