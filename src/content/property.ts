@@ -46,7 +46,25 @@ export const property = {
     "Section 8 welcome", // [L] TODO(launch): confirm
   ],
   // Photo gallery (files in public/photos/gallery). First 5 show in the grid; all open on tap.
-  gallery: [] as { src: string; alt: string }[],
+  // Photos from Aaron's Drive folder, 12/20. The first five show in the grid.
+  gallery: [
+    { src: "/photos/gallery/pool.jpg", alt: "The pool in the central courtyard" },
+    { src: "/photos/gallery/living-dining-tile.jpg", alt: "Open living and dining area with tile floors" },
+    { src: "/photos/gallery/courtyard-picnic.jpg", alt: "Shaded picnic area in the courtyard" },
+    { src: "/photos/gallery/kitchen.jpg", alt: "Kitchen with full-size refrigerator and range" },
+    { src: "/photos/gallery/pool-courtyard.jpg", alt: "Pool deck, lounge chairs and courtyard" },
+    { src: "/photos/gallery/bedroom-ac.jpg", alt: "Bedroom with air conditioning and a closet" },
+    { src: "/photos/gallery/kitchen-sink.jpg", alt: "Kitchen counter and cabinets" },
+    { src: "/photos/gallery/dining-fan.jpg", alt: "Dining area with ceiling fan" },
+    { src: "/photos/gallery/living-room.jpg", alt: "Living room" },
+    { src: "/photos/gallery/hallway-bath.jpg", alt: "Hallway to the bathroom and kitchen" },
+    { src: "/photos/gallery/kitchen-white.jpg", alt: "Kitchen with double sink" },
+    { src: "/photos/gallery/gated-entry.jpg", alt: "Gated entrance to the courtyard" },
+    { src: "/photos/gallery/exterior-front.jpg", alt: "Fenced building frontage on Woodland Ave" },
+    { src: "/photos/gallery/balconies.jpg", alt: "Upstairs apartments with private balconies" },
+    { src: "/photos/gallery/walkway.jpg", alt: "Walkway between buildings" },
+    { src: "/photos/gallery/storage.jpg", alt: "Additional storage units on site" },
+  ] as { src: string; alt: string }[],
   // Floor plans, for reference when adding units in /admin (sources disagree on size):
   //   8 studios: 330 sf, recent asks $695-$775
   //   12 one-bed/1 bath: 509 sf, recent asks $695-$925
