@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { JumpLink } from "@/components/JumpLink";
 import { property, smsHref, telHref, mapHref } from "@/content/property";
 import { availabilityLabel, bathsLabel, bedsLabel, money } from "@/lib/format";
 import type { Special, Unit } from "@/lib/types";
@@ -28,14 +29,15 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
         <Logo />
         <nav className="flex items-center gap-6 text-sm font-medium">
-          <Link href="/#amenities" className="hidden hover:text-grove-700 sm:block">Amenities</Link>
-          <Link href="/#apartments" className="hidden hover:text-grove-700 sm:block">Apartments</Link>
+          <JumpLink href="/#amenities" className="hidden hover:text-grove-700 sm:block">Amenities</JumpLink>
+          <JumpLink href="/#apartments" className="hidden hover:text-grove-700 sm:block">Apartments</JumpLink>
+          <JumpLink href="/#location" className="hidden hover:text-grove-700 md:block">Location</JumpLink>
           {telHref && (
             <a href={telHref} className="hidden hover:text-grove-700 md:block">{property.phoneDisplay}</a>
           )}
-          <Link href="/#showing" className="rounded-full bg-grove-700 px-4 py-2 text-white hover:bg-grove-800">
+          <JumpLink href="/#showing" className="rounded-full bg-grove-700 px-4 py-2 text-white hover:bg-grove-800">
             Request a showing
-          </Link>
+          </JumpLink>
         </nav>
       </div>
     </header>
@@ -53,7 +55,7 @@ export function MobileActionBar() {
         {smsHref ? (
           <a href={smsHref} className="rounded-full border border-sand-300 py-3 text-center">Text</a>
         ) : <span />}
-        <Link href="/#showing" className="rounded-full bg-clay-500 py-3 text-center text-white">Showing</Link>
+        <JumpLink href="/#showing" className="rounded-full bg-clay-500 py-3 text-center text-white">Showing</JumpLink>
       </div>
     </div>
   );
@@ -82,7 +84,7 @@ export function Footer() {
           ) : (
             <p className="mt-2">Phone number coming soon</p>
           )}
-          <Link href="/#showing" className="mt-2 inline-block underline underline-offset-4">Request a showing online</Link>
+          <JumpLink href="/#showing" className="mt-2 inline-block underline underline-offset-4">Request a showing online</JumpLink>
         </div>
         <div className="flex items-start gap-3 text-sm">
           <EqualHousingIcon className="h-10 w-10 shrink-0" />
@@ -124,9 +126,9 @@ export function SpecialBanner({ special }: { special: Special }) {
           <p className="font-display text-2xl font-semibold">{special.headline}</p>
           {special.details && <p className="mt-1 text-sm opacity-90">{special.details}</p>}
         </div>
-        <Link href="/#showing" className="btn shrink-0 bg-white text-clay-600 hover:bg-clay-50">
+        <JumpLink href="/#showing" className="btn shrink-0 bg-white text-clay-600 hover:bg-clay-50">
           Claim this offer
-        </Link>
+        </JumpLink>
       </div>
     </section>
   );
@@ -146,9 +148,8 @@ export function PhotoPlaceholder({ label, className = "" }: { label?: string; cl
 export function UnitCard({ unit }: { unit: Unit }) {
   const cover = unit.photos[0];
   return (
-    <Link
+    <JumpLink
       href={`/?unit=${unit.id}#showing`}
-      scroll={false}
       className="group overflow-hidden rounded-3xl border border-sand-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
     >
       {cover ? (
@@ -177,7 +178,7 @@ export function UnitCard({ unit }: { unit: Unit }) {
           <span className="text-sm font-semibold text-clay-600 group-hover:underline">Request a showing →</span>
         </div>
       </div>
-    </Link>
+    </JumpLink>
   );
 }
 

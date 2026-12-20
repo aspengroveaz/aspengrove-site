@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { property, smsHref, telHref } from "@/content/property";
+import { JumpLink } from "@/components/JumpLink";
+import { mapHref, property, smsHref, telHref } from "@/content/property";
 import { getActiveSpecial, getPublicUnits } from "@/lib/data";
 import { todayInTucson } from "@/lib/format";
 import { LeafMark, PhotoPlaceholder, SpecialBanner, UnitCard, unitOptions } from "@/components/site";
@@ -26,8 +26,8 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             </h1>
             <p className="mt-5 max-w-md text-lg text-muted">{property.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="#apartments" className="btn-primary">See available apartments</Link>
-              <Link href="#showing" className="btn-ghost">Request a showing</Link>
+              <JumpLink href="#apartments" className="btn-primary">See available apartments</JumpLink>
+              <JumpLink href="#showing" className="btn-ghost">Request a showing</JumpLink>
             </div>
             {(telHref || smsHref) && (
               <p className="mt-6 text-sm text-muted">
@@ -47,9 +47,9 @@ export default async function Home({ searchParams }: PageProps<"/">) {
               <div className="absolute right-[-1rem] -bottom-6 hidden w-72 rounded-2xl bg-white p-5 shadow-lg ring-1 ring-sand-200 md:block">
                 <p className="text-xs font-semibold tracking-[0.18em] text-clay-600 uppercase">Move-in special</p>
                 <p className="mt-1 font-display text-xl leading-snug font-semibold">{special.headline}</p>
-                <Link href="#showing" className="mt-2 inline-block text-sm font-semibold text-grove-700 underline underline-offset-4">
+                <JumpLink href="#showing" className="mt-2 inline-block text-sm font-semibold text-grove-700 underline underline-offset-4">
                   Request a showing
-                </Link>
+                </JumpLink>
               </div>
             )}
           </div>
@@ -91,6 +91,37 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           </ul>
         </div>
       </section>
+
+      {/* Location */}
+      {property.streetAddress && (
+        <section id="location" className="scroll-mt-20 pb-16">
+          <div className="mx-auto grid max-w-6xl gap-8 px-5 md:grid-cols-[1fr_1.6fr] md:items-center">
+            <div>
+              <SectionTitle eyebrow="Where we are" title="Find us in Tucson" />
+              <address className="mt-5 not-italic text-lg leading-relaxed text-ink">
+                {property.streetAddress}
+                <br />
+                {property.city}, {property.state} {property.zip}
+              </address>
+              <div className="mt-6 flex flex-wrap gap-3">
+                {mapHref && (
+                  <a href={mapHref} target="_blank" rel="noreferrer" className="btn-primary">Get directions</a>
+                )}
+                <a href={telHref} className="btn-ghost">Call {property.phoneDisplay}</a>
+              </div>
+            </div>
+            <div className="overflow-hidden rounded-[2rem] bg-sand-100 shadow-sm ring-1 ring-sand-200">
+              <iframe
+                title={`Map of ${property.name}`}
+                src={`https://www.google.com/maps?q=${encodeURIComponent(`${property.streetAddress}, ${property.city}, ${property.state} ${property.zip}`)}&z=14&output=embed`}
+                className="aspect-[4/3] w-full md:aspect-[16/10]"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Apartments */}
       <section id="apartments" className="scroll-mt-20 bg-white py-16">
@@ -136,7 +167,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
                 <strong>Current special:</strong> {special.headline}
               </p>
             )}
-            <ShowingForm units={unitOptions(units)} defaultUnitId={typeof unit === "string" ? unit : ""} minDate={todayInTucson()} />
+            <ShowingForm key={typeof unit === "string" ? unit : ""} units={unitOptions(units)} defaultUnitId={typeof unit === "string" ? unit : ""} minDate={todayInTucson()} />
           </div>
         </div>
       </section>
