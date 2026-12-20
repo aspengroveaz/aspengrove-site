@@ -17,9 +17,10 @@ export function JumpLink({ href, onClick, ...rest }: ComponentProps<typeof Link>
       scroll={samePage ? false : undefined}
       onClick={(e) => {
         onClick?.(e);
-        if (!samePage) return;
-        const target = document.getElementById(id);
+        const target = id ? document.getElementById(id) : null;
         if (!target) return;
+        // "/#showing" from a unit page: that page has its own form, so use it.
+        if (!samePage && pathAndQuery !== "/") return;
         const hasQuery = pathAndQuery.includes("?");
         if (!hasQuery) {
           e.preventDefault();

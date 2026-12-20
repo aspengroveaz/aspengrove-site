@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { listUnits } from "@/lib/admin-data";
+import { duplicateUnit } from "../../actions";
 import { availabilityLabel, bedsLabel, money } from "@/lib/format";
 
 export default async function UnitsPage() {
@@ -14,8 +15,8 @@ export default async function UnitsPage() {
       <ul className="mt-4 space-y-2">
         {units.length === 0 && <li className="rounded-2xl bg-white p-6 text-center text-muted">No units yet. Add your first one.</li>}
         {units.map((u) => (
-          <li key={u.id}>
-            <Link href={`/admin/units/${u.id}`} className="flex items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-sand-200 hover:ring-grove-600">
+          <li key={u.id} className="flex items-center gap-2 rounded-2xl bg-white p-3 ring-1 ring-sand-200 hover:ring-grove-600">
+            <Link href={`/admin/units/${u.id}`} className="flex min-w-0 flex-1 items-center gap-3">
               {u.photos[0] ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={u.photos[0]} alt="" className="h-14 w-14 rounded-xl object-cover" />
@@ -30,6 +31,12 @@ export default async function UnitsPage() {
                 {u.is_public && u.status !== "leased" ? "On website" : "Hidden"}
               </span>
             </Link>
+            <form action={duplicateUnit} className="hidden sm:block">
+              <input type="hidden" name="id" value={u.id} />
+              <button className="rounded-full px-3 py-1.5 text-xs font-semibold text-grove-700 ring-1 ring-sand-200 hover:bg-sand-50" title="Make a copy of this unit">
+                Duplicate
+              </button>
+            </form>
           </li>
         ))}
       </ul>
