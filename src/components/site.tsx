@@ -147,18 +147,19 @@ export function PhotoPlaceholder({ label, className = "" }: { label?: string; cl
 
 export function UnitCard({ unit }: { unit: Unit }) {
   const cover = unit.photos[0];
+  const href = `/?unit=${unit.id}#showing`;
+  const hasDetails = Boolean(unit.description) || unit.features.length > 0;
   return (
-    <JumpLink
-      href={`/?unit=${unit.id}#showing`}
-      className="group overflow-hidden rounded-3xl border border-sand-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-    >
-      {cover ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={cover} alt={unit.name} className="aspect-[4/3] w-full object-cover" loading="lazy" />
-      ) : (
-        <PhotoPlaceholder label="Photos coming soon" className="aspect-[4/3]" />
-      )}
-      <div className="p-5">
+    <div className="group flex flex-col overflow-hidden rounded-3xl border border-sand-200 bg-white shadow-sm transition hover:shadow-md">
+      <JumpLink href={href} className="block">
+        {cover ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={cover} alt={unit.name} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+        ) : (
+          <PhotoPlaceholder label="Photos coming soon" className="aspect-[4/3]" />
+        )}
+      </JumpLink>
+      <div className="flex flex-1 flex-col p-5">
         <div className="flex items-baseline justify-between gap-3">
           <h3 className="font-display text-xl font-semibold">{unit.name}</h3>
           {unit.rent != null && (
@@ -171,15 +172,41 @@ export function UnitCard({ unit }: { unit: Unit }) {
           {bedsLabel(unit.beds)} · {bathsLabel(unit.baths)}
           {unit.sqft ? ` · ${unit.sqft.toLocaleString()} sq ft` : ""}
         </p>
-        <div className="mt-4 flex items-center justify-between">
+        {hasDetails && (
+          <details className="mt-3 text-sm">
+            <summary className="cursor-pointer font-semibold text-grove-700">See details</summary>
+            {unit.description && <p className="mt-2 leading-relaxed whitespace-pre-line text-muted">{unit.description}</p>}
+            {unit.features.length > 0 && (
+              <ul className="mt-2 space-y-1">
+                {unit.features.map((f, i) => <li key={i}><FeatureText text={f} /></li>)}
+              </ul>
+            )}
+          </details>
+        )}
+        <div className="mt-auto flex items-center justify-between pt-4">
           <span className="rounded-full bg-grove-50 px-3 py-1 text-xs font-semibold text-grove-700">
             {availabilityLabel(unit)}
           </span>
-          <span className="text-sm font-semibold text-clay-600 group-hover:underline">Request a showing →</span>
+          <JumpLink href={href} className="text-sm font-semibold text-clay-600 hover:underline">Request a showing →</JumpLink>
         </div>
       </div>
-    </JumpLink>
+    </div>
   );
+}
+
+/**
+ * One feature line. "Label: details" shows the label in bold, and **text** is
+ * bold anywhere, so "Amenities: Pool, Laundry" reads like a listing.
+ */
+export function FeatureText({ text }: { text: string }) {
+  if (text.includes("**")) {
+    return <>{text.split("**").map((part, i) => (i % 2 ? <strong key={i} className="font-semibold text-ink">{part}</strong> : part))}</>;
+  }
+  const i = text.indexOf(":");
+  if (i > 0 && i <= 40) {
+    return <><strong className="font-semibold text-ink">{text.slice(0, i + 1)}</strong>{text.slice(i + 1)}</>;
+  }
+  return <>{text}</>;
 }
 
 export function unitOptions(units: Unit[]) {

@@ -49,7 +49,7 @@ export default async function UnitEditPage({ params, searchParams }: PageProps<"
           <F label="Available on" hint="blank = now"><input name="available_on" type="date" defaultValue={unit?.available_on ?? ""} className="field" /></F>
         </div>
         <F label="Description"><textarea name="description" rows={4} defaultValue={unit?.description ?? ""} className="field" /></F>
-        <F label="Features" hint="one per line"><textarea name="features" rows={4} defaultValue={unit?.features.join("\n")} className="field" /></F>
+        <F label="Features" hint="one per line; text before a colon shows in bold, or wrap words in **double stars**"><textarea name="features" rows={4} defaultValue={unit?.features.join("\n")} className="field" /></F>
         <div className="grid gap-4 sm:grid-cols-2">
           <F label="Sort order" hint="lower shows first"><input name="sort_order" type="number" defaultValue={unit?.sort_order ?? 0} className="field" /></F>
           <F label="Web address" hint="auto from name"><input name="slug" defaultValue={unit?.slug} className="field" placeholder="unit-12" /></F>

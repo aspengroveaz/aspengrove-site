@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getActiveSpecial, getPublicUnit, getPublicUnits } from "@/lib/data";
 import { availabilityLabel, bathsLabel, bedsLabel, money, todayInTucson } from "@/lib/format";
-import { PhotoPlaceholder, unitOptions } from "@/components/site";
+import { PhotoPlaceholder, unitOptions, FeatureText } from "@/components/site";
 import { ShowingForm } from "@/components/ShowingForm";
 
 export const dynamic = "force-dynamic";
@@ -71,7 +71,7 @@ export default async function UnitPage({ params }: PageProps<"/units/[slug]">) {
               <h2 className="mt-8 font-display text-xl font-semibold">Features</h2>
               <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                 {unit.features.map((f, i) => (
-                  <li key={i} className="flex gap-2"><span className="text-grove-600">✓</span>{f}</li>
+                  <li key={i} className="flex gap-2"><span className="text-grove-600">✓</span><span><FeatureText text={f} /></span></li>
                 ))}
               </ul>
             </>
