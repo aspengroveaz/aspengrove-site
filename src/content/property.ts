@@ -8,8 +8,8 @@ export const property = {
   fullName: "Aspen Grove Apartments",
   city: "Tucson",
   state: "AZ",
-  // TODO(launch): put the real street address here. It is used for the map link.
-  streetAddress: "",
+  streetAddress: "1501 S Woodland Ave", // from Andrew
+  zip: "85711",
   phoneDigits,
   phoneDisplay: phoneDigits.length === 10
     ? `(${phoneDigits.slice(0, 3)}) ${phoneDigits.slice(3, 6)}-${phoneDigits.slice(6)}`
@@ -21,25 +21,37 @@ export const property = {
 
   tagline: "A better place to call home.",
   intro:
-    "Comfortable apartment living in Tucson at a price that makes sense, with a manager who lives on site.",
+    "Studio, one- and two-bedroom apartments in Tucson at a price that makes sense, with a manager who lives on site.",
 
-  // Confirmed features only. Candidates to confirm before adding are listed below.
+  // Sources: [A] Andrew / project notes, [L] past rental listings on Apartments.com,
+  // Zumper and ForRent (Dec 2026), [S] LoopNet sale listing.
+  // TODO(launch): Andrew/Yolanda confirm every [L]/[S] item is still true, or delete it.
   amenities: [
-    { title: "Swimming pool", body: "A place to cool off through the Tucson summer." },
-    { title: "Manager on site", body: "Your property manager lives here, so help is close by." },
-    { title: "Easy showings", body: "Pick a showing time online in under a minute." },
-    { title: "Straightforward leasing", body: "Clear pricing and a simple application process." },
+    { title: "Swimming pool", body: "A place to cool off through the Tucson summer." }, // [A][L][S]
+    { title: "Water, sewer & trash included", body: "Fewer bills each month. You only pay electric." }, // [L]
+    { title: "On-site laundry", body: "A laundry room right on the property." }, // [L][S]
+    { title: "Gated community", body: "Controlled-access entry to the property." }, // [L][S]
+    { title: "Pet friendly", body: "Pets welcome, with some breed restrictions." }, // [L] ($200 non-refundable pet fee)
+    { title: "Near a major bus line", body: "Easy to get around Tucson without a car." }, // [L]
+    { title: "Section 8 welcome", body: "Housing Choice Vouchers are welcome here." }, // [L]
+    { title: "Manager on site", body: "Your property manager lives here, so help is close by." }, // [A]
   ],
-  // TODO(launch): confirm and move up into `amenities` if true:
-  //   on-site laundry, off-street parking, gated entry, exterior lighting, pets allowed,
-  //   utilities included, A/C type, nearby bus line / shopping.
+  // Floor plans, for reference when adding units in /admin (sources disagree on size):
+  //   8 studios: 330 sf [S] / 427 sf [L], recent asks $695-$775
+  //   12 one-bed/1 bath: 509 sf [S] / 625 sf [L], recent asks $695-$925
+  //   8 two-bed/1 bath: 676 sf [S] / 737-757 sf [L], recent asks $949-$1,195
+  //   28 units, 2 stories, built 1980 [S]; unit addresses run 1501-1525 S Woodland, A/B [L]
+  // Other listing claims not shown yet (confirm before adding):
+  //   wifi included [L, Zumper and one Apartments.com unit only]; "certified crime free by Tucson PD" [L];
+  //   $30 amenity fee and a parking fee [L, ForRent]; balconies/patios, ceiling fans, tile floors,
+  //   walk-in closets, courtyard, picnic area [S]; washer/dryer hookups [L, one unit].
 } as const;
 
 export const telHref = property.phoneDigits ? `tel:+1${property.phoneDigits}` : "";
 export const smsHref = property.phoneDigits ? `sms:+1${property.phoneDigits}` : "";
 export const mapHref = property.streetAddress
   ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-      `${property.streetAddress}, ${property.city}, ${property.state}`,
+      `${property.streetAddress}, ${property.city}, ${property.state} ${property.zip}`,
     )}`
   : "";
 

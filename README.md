@@ -46,6 +46,8 @@ Stack: Next.js 16 · Supabase (database, team logins, photo storage) · Vercel (
    Yolanda changes her hours in Google Calendar any time; the site picks it up automatically.
 
 ### 4. Vercel: hosting
+Launching on the free Hobby plan (Andrew's choice, 12/20). If Vercel ever flags the project as
+commercial use, upgrade the team to Pro in Settings → Billing; nothing in the code changes.
 1. Sign in at vercel.com with GitHub and **Add New → Project →** import `aspengrove-site`.
 2. Add the environment variables below (Settings → Environment Variables), then **Deploy**.
 
@@ -73,8 +75,8 @@ Stack: Next.js 16 · Supabase (database, team logins, photo storage) · Vercel (
 3. HTTPS turns on automatically once DNS has updated (minutes to a few hours).
 
 ### 6. Content (before going live)
-- [`src/content/property.ts`](src/content/property.ts): street address, tagline, and amenities.
-  Only list features you have confirmed; candidates to check are listed in the file.
+- [`src/content/property.ts`](src/content/property.ts): tagline and amenities. The amenities came
+  from old rental listings and are marked with their source; confirm each or delete it.
 - Hero photo: save as `public/photos/hero.jpg` and set `heroImage: "/photos/hero.jpg"`.
 - In `/admin/units`: add each available unit with rent, photos and *Show on website* ticked.
 - In `/admin/special`: set the current move-in special (or none).

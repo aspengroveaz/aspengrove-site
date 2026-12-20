@@ -67,7 +67,7 @@ export function Footer() {
           <Logo light />
           <p className="mt-3 text-sm text-grove-100/80">
             {property.streetAddress ? `${property.streetAddress}, ` : ""}
-            {property.city}, {property.state}
+            {property.city}, {property.state} {property.zip}
           </p>
           {mapHref && (
             <a href={mapHref} className="mt-1 inline-block text-sm underline underline-offset-4" target="_blank" rel="noreferrer">
