@@ -3,11 +3,13 @@ import { property, smsHref, telHref } from "@/content/property";
 import { getActiveSpecial, getPublicUnits } from "@/lib/data";
 import { todayInTucson } from "@/lib/format";
 import { LeafMark, PhotoPlaceholder, SpecialBanner, UnitCard, unitOptions } from "@/components/site";
+import { Gallery } from "@/components/Gallery";
 import { ShowingForm } from "@/components/ShowingForm";
 
 export const dynamic = "force-dynamic";
 
-export default async function Home() {
+export default async function Home({ searchParams }: PageProps<"/">) {
+  const { unit } = await searchParams;
   const [units, special] = await Promise.all([getPublicUnits(), getActiveSpecial()]);
 
   return (
@@ -56,8 +58,42 @@ export default async function Home() {
 
       {special && <div className="md:mt-6"><SpecialBanner special={special} /></div>}
 
+      {/* Photos */}
+      {property.gallery.length > 0 && (
+        <section id="photos" className="scroll-mt-20 pt-16">
+          <div className="mx-auto max-w-6xl px-5">
+            <SectionTitle eyebrow="Take a look around" title="Life at Aspen Grove" />
+            <Gallery photos={property.gallery} />
+          </div>
+        </section>
+      )}
+
+      {/* Benefits */}
+      <section id="amenities" className="scroll-mt-20 py-16">
+        <div className="mx-auto max-w-6xl px-5">
+          <SectionTitle eyebrow="Living here" title="A comfortable place to come home to" />
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {property.highlights.map((a) => (
+              <div key={a.title} className="rounded-3xl bg-white p-6 ring-1 ring-sand-200">
+                <LeafMark className="h-7 w-7 text-grove-600" />
+                <h3 className="mt-4 font-display text-lg font-semibold">{a.title}</h3>
+                <p className="mt-1 text-sm text-muted">{a.body}</p>
+              </div>
+            ))}
+          </div>
+          <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+            {property.amenities.map((a) => (
+              <li key={a} className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-grove-100 text-sm text-grove-700">✓</span>
+                <span>{a}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Apartments */}
-      <section id="apartments" className="scroll-mt-20 py-16">
+      <section id="apartments" className="scroll-mt-20 bg-white py-16">
         <div className="mx-auto max-w-6xl px-5">
           <SectionTitle eyebrow="Find your next home" title="Available apartments" />
           {units.length > 0 ? (
@@ -65,27 +101,11 @@ export default async function Home() {
               {units.map((u) => <UnitCard key={u.id} unit={u} />)}
             </div>
           ) : (
-            <div className="mt-8 rounded-3xl border border-dashed border-sand-300 bg-white p-8 text-center">
-              <p className="font-display text-xl">New availability is coming soon.</p>
-              <p className="mt-2 text-muted">Request a showing below and we will reach out when the right apartment opens up.</p>
+            <div className="mt-8 rounded-3xl border border-dashed border-sand-300 bg-sand-50 p-8 text-center">
+              <p className="font-display text-xl">Studios, one- and two-bedroom apartments.</p>
+              <p className="mt-2 text-muted">Request a showing below and we&apos;ll tell you what&apos;s available now.</p>
             </div>
           )}
-        </div>
-      </section>
-
-      {/* Amenities */}
-      <section id="amenities" className="scroll-mt-20 bg-white py-16">
-        <div className="mx-auto max-w-6xl px-5">
-          <SectionTitle eyebrow="Living here" title="A comfortable place to come home to" />
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {property.amenities.map((a) => (
-              <div key={a.title} className="rounded-3xl bg-sand-50 p-6">
-                <LeafMark className="h-7 w-7 text-grove-600" />
-                <h3 className="mt-4 font-display text-lg font-semibold">{a.title}</h3>
-                <p className="mt-1 text-sm text-muted">{a.body}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -116,7 +136,7 @@ export default async function Home() {
                 <strong>Current special:</strong> {special.headline}
               </p>
             )}
-            <ShowingForm units={unitOptions(units)} minDate={todayInTucson()} />
+            <ShowingForm units={unitOptions(units)} defaultUnitId={typeof unit === "string" ? unit : ""} minDate={todayInTucson()} />
           </div>
         </div>
       </section>

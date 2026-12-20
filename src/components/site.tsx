@@ -28,8 +28,8 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
         <Logo />
         <nav className="flex items-center gap-6 text-sm font-medium">
-          <Link href="/#apartments" className="hidden hover:text-grove-700 sm:block">Apartments</Link>
           <Link href="/#amenities" className="hidden hover:text-grove-700 sm:block">Amenities</Link>
+          <Link href="/#apartments" className="hidden hover:text-grove-700 sm:block">Apartments</Link>
           {telHref && (
             <a href={telHref} className="hidden hover:text-grove-700 md:block">{property.phoneDisplay}</a>
           )}
@@ -147,7 +147,8 @@ export function UnitCard({ unit }: { unit: Unit }) {
   const cover = unit.photos[0];
   return (
     <Link
-      href={`/units/${unit.slug}`}
+      href={`/?unit=${unit.id}#showing`}
+      scroll={false}
       className="group overflow-hidden rounded-3xl border border-sand-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
     >
       {cover ? (
@@ -173,7 +174,7 @@ export function UnitCard({ unit }: { unit: Unit }) {
           <span className="rounded-full bg-grove-50 px-3 py-1 text-xs font-semibold text-grove-700">
             {availabilityLabel(unit)}
           </span>
-          <span className="text-sm font-semibold text-clay-600 group-hover:underline">View details →</span>
+          <span className="text-sm font-semibold text-clay-600 group-hover:underline">Request a showing →</span>
         </div>
       </div>
     </Link>

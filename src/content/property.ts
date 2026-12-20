@@ -24,19 +24,29 @@ export const property = {
   intro:
     "Studio, one- and two-bedroom apartments in Tucson at a price that makes sense, with a manager who lives on site.",
 
-  // Sources: [A] Andrew / project notes, [L] past rental listings on Apartments.com,
+  // Sources: [A] Andrew/Aaron (12/20 list), [L] past rental listings on Apartments.com,
   // Zumper and ForRent (Dec 2026), [S] LoopNet sale listing.
-  // TODO(launch): Andrew/Yolanda confirm every [L]/[S] item is still true, or delete it.
-  amenities: [
-    { title: "Swimming pool", body: "A place to cool off through the Tucson summer." }, // [A][L][S]
-    { title: "Water, sewer & trash included", body: "Fewer bills each month. You only pay electric." }, // [L]
-    { title: "On-site laundry", body: "A laundry room right on the property." }, // [L][S]
-    { title: "Gated community", body: "Controlled-access entry to the property." }, // [L][S]
-    { title: "Pet friendly", body: "Pets welcome, with some breed restrictions." }, // [L] ($200 non-refundable pet fee)
-    { title: "Near a major bus line", body: "Easy to get around Tucson without a car." }, // [L]
-    { title: "Section 8 welcome", body: "Housing Choice Vouchers are welcome here." }, // [L]
-    { title: "Manager on site", body: "Your property manager lives here, so help is close by." }, // [A]
+  // The four highlights get big cards; the rest show as a checklist.
+  highlights: [
+    { title: "Manager on site", body: "Your property manager lives here, so help is always close by." }, // [A]
+    { title: "Gated community", body: "A quiet, gated complex with controlled-access entry." }, // [A][L]
+    { title: "Sparkling pool", body: "Cool off all summer in the pool at the heart of the courtyard." }, // [A]
+    { title: "Courtyard with barbecue", body: "Shaded outdoor space to grill, relax, and meet your neighbors." }, // [A]
   ],
+  amenities: [
+    "Community Wi-Fi", // [A] Andrew confirmed 12/20
+    "Air conditioning", // [A]
+    "Storage closets in every apartment", // [A]
+    "Additional storage available", // [A]
+    "On-site laundry facility", // [A][L]
+    "Tile flooring in first-floor apartments", // [A]
+    "Water, sewer & trash included", // [L] TODO(launch): confirm
+    "Pet friendly (breed restrictions apply)", // [L] TODO(launch): confirm; listings said $200 pet fee
+    "Near a major bus line", // [L]
+    "Section 8 welcome", // [L] TODO(launch): confirm
+  ],
+  // Photo gallery (files in public/photos/gallery). First 5 show in the grid; all open on tap.
+  gallery: [] as { src: string; alt: string }[],
   // Floor plans, for reference when adding units in /admin (sources disagree on size):
   //   8 studios: 330 sf, recent asks $695-$775
   //   12 one-bed/1 bath: 509 sf, recent asks $695-$925
@@ -46,7 +56,7 @@ export const property = {
   //   28 units, 2 stories, built 1980 [S]; unit addresses run 1501-1525 S Woodland, A/B [L]
   // Other listing claims not shown yet (confirm before adding):
   //   balconies are on the property map, so they can be added once confirmed per unit;
-  //   wifi included [L, Zumper and one Apartments.com unit only]; "certified crime free by Tucson PD" [L];
+  // "certified crime free by Tucson PD" [L];
   //   $30 amenity fee and a parking fee [L, ForRent]; balconies/patios, ceiling fans, tile floors,
   //   walk-in closets, courtyard, picnic area [S]; washer/dryer hookups [L, one unit].
 } as const;
