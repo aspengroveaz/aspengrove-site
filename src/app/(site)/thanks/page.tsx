@@ -21,14 +21,15 @@ export default async function Thanks({ searchParams }: PageProps<"/thanks">) {
           <p className="mt-3 text-lg text-muted">
             {embed ? "Choose any open time below" : "Tap the button to choose any open time"} and you&apos;re all set. You&apos;ll get a confirmation and a reminder.
           </p>
-          <a href={booking} target="_blank" rel="noreferrer" className="btn-accent mt-6 w-full sm:w-auto">
-            Open the showing calendar
-          </a>
           {embed && (
             <div className="mt-6 overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-sand-200">
-              <iframe src={embed} title="Book a showing" className="h-[720px] w-full border-0" loading="eager" />
+              <iframe src={embed} title="Book a showing" className="h-[1100px] w-full border-0 sm:h-[760px]" loading="eager" />
             </div>
           )}
+          <p className={`${embed ? "mt-4 text-sm text-muted" : "hidden"}`}>Calendar not loading?</p>
+          <a href={booking} target="_blank" rel="noreferrer" className={`${embed ? "btn-ghost mt-2" : "btn-accent mt-6"} w-full sm:w-auto`}>
+            Open the showing calendar
+          </a>
         </>
       ) : (
         <p className="mt-3 text-lg text-muted">We&apos;ll call or text you shortly to set up a time.</p>
