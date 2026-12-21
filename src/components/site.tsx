@@ -47,7 +47,7 @@ export function Header() {
 /** Call / Text / Showing bar pinned to the bottom of phones. */
 export function MobileActionBar() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-sand-200 bg-white/95 px-3 pt-2 pb-[calc(env(safe-area-inset-bottom)+4.25rem)] backdrop-blur sm:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-sand-200 bg-white/95 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur sm:hidden">
       <div className="grid grid-cols-3 gap-2 text-sm font-semibold">
         {telHref ? (
           <a href={telHref} className="rounded-full border border-sand-300 py-3 text-center">Call</a>
@@ -63,7 +63,7 @@ export function MobileActionBar() {
 
 export function Footer() {
   return (
-    <footer className="mt-auto bg-grove-800 pb-40 text-grove-100 sm:pb-0">
+    <footer className="mt-auto bg-grove-800 pb-24 text-grove-100 sm:pb-0">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:grid-cols-3">
         <div>
           <Logo light />
