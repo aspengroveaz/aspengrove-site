@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getUnit } from "@/lib/admin-data";
 import { PhotoUploader } from "@/components/PhotoUploader";
 import { PhotoGrid } from "@/components/PhotoGrid";
+import { SaveBar } from "@/components/SaveBar";
 import { deleteUnit, duplicateUnit, saveUnit } from "../../../actions";
 
 export default async function UnitEditPage({ params, searchParams }: PageProps<"/admin/units/[id]">) {
@@ -23,7 +24,7 @@ export default async function UnitEditPage({ params, searchParams }: PageProps<"
           </form>
         )}
       </div>
-      {saved && <p className="rounded-xl bg-grove-50 px-4 py-2 text-sm text-grove-800">Saved.</p>}
+      {saved && <p className="rounded-xl bg-grove-50 px-4 py-2 text-sm font-semibold text-grove-800">✓ Saved{savedAt(saved)}.</p>}
       {copied && (
         <p className="rounded-xl bg-grove-50 px-4 py-2 text-sm text-grove-800">
           Copy made. It&apos;s hidden from the website until you rename it, check the details, tick “Show on website” and save.
@@ -31,6 +32,7 @@ export default async function UnitEditPage({ params, searchParams }: PageProps<"
       )}
 
       <form action={saveUnit} className="space-y-4 rounded-2xl bg-white p-5 ring-1 ring-sand-200">
+        <SaveBar key={String(saved ?? "")} label="Save unit" justSaved={Boolean(saved)} isNew={!unit} />
         <input type="hidden" name="id" value={unit?.id ?? ""} />
         <div className="grid gap-4 sm:grid-cols-2">
           <F label="Name" hint="e.g. Unit 12"><input name="name" required defaultValue={unit?.name} className="field" /></F>
@@ -64,7 +66,7 @@ export default async function UnitEditPage({ params, searchParams }: PageProps<"
       {unit && (
         <section className="rounded-2xl bg-white p-5 ring-1 ring-sand-200">
           <h2 className="font-semibold">Photos</h2>
-          <p className="text-sm text-muted">The first photo is the cover. Bright, tidy, real photos get the most showings.</p>
+          <p className="text-sm text-muted">The first photo is the cover. Photo changes save right away, so they don&apos;t need the Save button.</p>
           <PhotoGrid key={[...unit.photos].sort().join("|")} unitId={unit.id} photos={unit.photos} />
           <PhotoUploader unitId={unit.id} />
         </section>
@@ -82,6 +84,13 @@ export default async function UnitEditPage({ params, searchParams }: PageProps<"
       )}
     </div>
   );
+}
+
+/** " at 3:42 PM" (Tucson time) from the timestamp the save put in the address. */
+function savedAt(saved: string | string[] | undefined) {
+  const ms = Number(saved);
+  if (!Number.isFinite(ms) || ms < 1e12) return "";
+  return ` at ${new Date(ms).toLocaleTimeString("en-US", { timeZone: "America/Phoenix", hour: "numeric", minute: "2-digit" })}`;
 }
 
 function F({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {

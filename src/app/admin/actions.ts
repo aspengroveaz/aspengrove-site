@@ -71,7 +71,7 @@ export async function saveUnit(form: FormData) {
   const status = str(form, "status");
   const row = {
     name,
-    slug: slugify(str(form, "slug") || name) || `unit-${Date.now()}`,
+    slug: await freeSlug(slugify(str(form, "slug") || name) || "unit", id),
     beds: intOrNull(form, "beds") ?? 1,
     baths: Number(str(form, "baths") || 1),
     sqft: intOrNull(form, "sqft"),
@@ -93,7 +93,17 @@ export async function saveUnit(form: FormData) {
     savedId = data.id;
   }
   revalidatePath("/", "layout");
-  redirect(`/admin/units/${savedId}?saved=1`);
+  redirect(`/admin/units/${savedId}?saved=${Date.now()}`);
+}
+
+/** A web address no other unit uses: "unit-12", or "unit-12-2" if that is taken. */
+async function freeSlug(base: string, selfId: string) {
+  const { data } = await db().from("units").select("id,slug").like("slug", `${base}%`);
+  const taken = new Set((data ?? []).filter((u) => u.id !== selfId).map((u) => u.slug as string));
+  if (!taken.has(base)) return base;
+  let n = 2;
+  while (taken.has(`${base}-${n}`)) n++;
+  return `${base}-${n}`;
 }
 
 // Copy a unit (details, features and photos) as a hidden draft, then open it.
@@ -107,7 +117,7 @@ export async function duplicateUnit(form: FormData) {
     .from("units")
     .insert({
       name,
-      slug: `${slugify(name) || "unit"}-${Date.now().toString(36)}`,
+      slug: await freeSlug(slugify(name) || "unit", ""),
       beds: src.beds,
       baths: src.baths,
       sqft: src.sqft,
@@ -232,7 +242,7 @@ export async function saveSpecial(form: FormData) {
   }
   if (makeActive) await activate(savedId);
   revalidatePath("/", "layout");
-  redirect("/admin/special");
+  redirect(`/admin/special?saved=${Date.now()}`);
 }
 
 export async function setSpecialActive(form: FormData) {
