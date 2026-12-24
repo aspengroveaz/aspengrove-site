@@ -1,11 +1,11 @@
 import { leadCountsBySpecial, listSpecials } from "@/lib/admin-data";
-import { dateOnly } from "@/lib/format";
+import { dateOnly, todayInTucson } from "@/lib/format";
 import { saveSpecial, setSpecialActive } from "../../actions";
 import type { Special } from "@/lib/types";
 
 export default async function SpecialPage({ searchParams }: PageProps<"/admin/special">) {
   const [specials, counts] = await Promise.all([listSpecials(), leadCountsBySpecial()]);
-  const editId = (await searchParams).edit;
+  const { edit: editId, saved } = await searchParams;
   const editing = specials.find((s) => s.id === editId) ?? null;
 
   return (
@@ -16,6 +16,8 @@ export default async function SpecialPage({ searchParams }: PageProps<"/admin/sp
           One special runs at a time. Each lead records the special it saw, so you can compare offers month to month.
         </p>
       </div>
+
+      {saved && <p className="rounded-xl bg-grove-50 px-4 py-2 text-sm font-semibold text-grove-800">✓ Special saved.</p>}
 
       <form action={saveSpecial} className="space-y-4 rounded-2xl bg-white p-5 ring-1 ring-sand-200">
         <h2 className="font-semibold">{editing ? "Edit special" : "New special"}</h2>
@@ -53,6 +55,7 @@ export default async function SpecialPage({ searchParams }: PageProps<"/admin/sp
 }
 
 function SpecialRow({ s, leads }: { s: Special; leads: number }) {
+  const ended = Boolean(s.ends_on && s.ends_on < todayInTucson());
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-2xl bg-white p-4 ring-1 ring-sand-200">
       <div className="min-w-0 flex-1">
@@ -61,7 +64,8 @@ function SpecialRow({ s, leads }: { s: Special; leads: number }) {
           Created {dateOnly(s.created_at)}{s.ends_on ? ` · ends ${dateOnly(s.ends_on)}` : ""} · {leads} lead{leads === 1 ? "" : "s"}
         </p>
       </div>
-      {s.is_active && <span className="rounded-full bg-clay-100 px-2.5 py-1 text-xs font-semibold text-clay-600">Live</span>}
+      {s.is_active && !ended && <span className="rounded-full bg-clay-100 px-2.5 py-1 text-xs font-semibold text-clay-600">Live</span>}
+      {s.is_active && ended && <span className="rounded-full bg-sand-100 px-2.5 py-1 text-xs font-semibold text-muted">Ended, not showing</span>}
       <a href={`/admin/special?edit=${s.id}`} className="rounded-full px-3 py-1.5 text-sm ring-1 ring-sand-200">Edit</a>
       <form action={setSpecialActive}>
         <input type="hidden" name="id" value={s.id} />

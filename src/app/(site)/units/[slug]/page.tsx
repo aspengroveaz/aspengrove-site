@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getActiveSpecial, getPublicUnit, getPublicUnits } from "@/lib/data";
 import { availabilityLabel, bathsLabel, bedsLabel, money, todayInTucson } from "@/lib/format";
 import { PhotoPlaceholder, unitOptions, FeatureText } from "@/components/site";
@@ -22,6 +22,8 @@ export default async function UnitPage({ params }: PageProps<"/units/[slug]">) {
   const { slug } = await params;
   const [unit, units, special] = await Promise.all([getPublicUnit(slug), getPublicUnits(), getActiveSpecial()]);
   if (!unit) notFound();
+  // An old link to a unit that has since been leased: show what is available now.
+  if (unit.status === "leased") redirect("/#apartments");
 
   const options = unitOptions(units.some((u) => u.id === unit.id) ? units : [unit, ...units]);
 

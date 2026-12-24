@@ -179,9 +179,11 @@ export function UnitCard({ unit }: { unit: Unit }) {
         <span className="mt-3 self-start rounded-full bg-grove-50 px-3 py-1 text-xs font-semibold text-grove-700">
           {availabilityLabel(unit)}
         </span>
-        <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
-          <Link href={page} className="btn-ghost px-3 py-2 text-sm">See details</Link>
-          <JumpLink href={`/?unit=${unit.id}#showing`} className="btn-accent px-3 py-2 text-sm">Request a showing</JumpLink>
+        <div className="mt-auto flex gap-2 pt-5">
+          <Link href={page} className="btn-ghost !px-4 !py-2.5 !text-sm whitespace-nowrap">See details</Link>
+          <JumpLink href={`/?unit=${unit.id}#showing`} className="btn-accent flex-1 !px-4 !py-2.5 text-center !text-sm whitespace-nowrap">
+            Request a showing
+          </JumpLink>
         </div>
       </div>
     </div>
