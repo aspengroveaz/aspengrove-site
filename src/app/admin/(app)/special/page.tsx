@@ -11,16 +11,20 @@ export default async function SpecialPage({ searchParams }: PageProps<"/admin/sp
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-semibold">Move-in special</h1>
+        <h1 className="font-display text-2xl font-semibold">Move-in specials</h1>
         <p className="mt-1 text-sm text-muted">
-          One special runs at a time. Each lead records the special it saw, so you can compare offers month to month.
+          Save as many specials as you like and pick which one is live. Only one shows on the website at a time. Each
+          lead records the special it saw, so you can compare offers month to month.
         </p>
       </div>
 
       {saved && <p className="rounded-xl bg-grove-50 px-4 py-2 text-sm font-semibold text-grove-800">✓ Special saved.</p>}
 
       <form action={saveSpecial} className="space-y-4 rounded-2xl bg-white p-5 ring-1 ring-sand-200">
-        <h2 className="font-semibold">{editing ? "Edit special" : "New special"}</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-semibold">{editing ? `Editing “${editing.headline}”` : "Add a new special"}</h2>
+          {editing && <a href="/admin/special" className="text-sm font-medium text-grove-700 hover:underline">Cancel and add a new one instead</a>}
+        </div>
         <input type="hidden" name="id" value={editing?.id ?? ""} />
         <label className="block">
           <span className="label">Headline</span>
@@ -40,12 +44,19 @@ export default async function SpecialPage({ searchParams }: PageProps<"/admin/sp
         </label>
         <label className="flex items-center gap-3 rounded-xl bg-sand-50 p-3">
           <input type="checkbox" name="activate" defaultChecked={editing ? editing.is_active : true} className="h-5 w-5 accent-grove-700" />
-          <span className="font-medium">Show this special on the website now</span>
+          <span>
+            <span className="font-medium">Show this special on the website now</span>
+            <span className="block text-sm text-muted">Untick to save it for later. Making one live turns the others off.</span>
+          </span>
         </label>
-        <button className="btn-primary">Save special</button>
+        <div className="flex flex-wrap gap-2">
+          <button className="btn-primary">{editing ? "Save changes" : "Save special"}</button>
+          {editing && <button name="as_new" value="1" className="btn-ghost">Save as a new special</button>}
+        </div>
       </form>
 
-      <ul className="space-y-2">
+      <h2 className="font-semibold">Saved specials ({specials.length})</h2>
+      <ul className="!mt-2 space-y-2">
         {specials.map((s) => (
           <SpecialRow key={s.id} s={s} leads={counts[s.id] ?? 0} />
         ))}
@@ -64,6 +75,7 @@ function SpecialRow({ s, leads }: { s: Special; leads: number }) {
           Created {dateOnly(s.created_at)}{s.ends_on ? ` · ends ${dateOnly(s.ends_on)}` : ""} · {leads} lead{leads === 1 ? "" : "s"}
         </p>
       </div>
+      {!s.is_active && <span className="rounded-full bg-sand-100 px-2.5 py-1 text-xs font-semibold text-muted">Saved, not showing</span>}
       {s.is_active && !ended && <span className="rounded-full bg-clay-100 px-2.5 py-1 text-xs font-semibold text-clay-600">Live</span>}
       {s.is_active && ended && <span className="rounded-full bg-sand-100 px-2.5 py-1 text-xs font-semibold text-muted">Ended, not showing</span>}
       <a href={`/admin/special?edit=${s.id}`} className="rounded-full px-3 py-1.5 text-sm ring-1 ring-sand-200">Edit</a>

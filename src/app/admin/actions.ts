@@ -257,9 +257,13 @@ export async function saveSpecial(form: FormData) {
   };
   const makeActive = form.get("activate") === "on";
 
+  const asNew = form.get("as_new") === "1"; // "Save as a new special" while editing
+
   let savedId = id;
-  if (isId(id)) {
+  if (isId(id) && !asNew) {
     await db().from("specials").update(row).eq("id", id).throwOnError();
+    // Unticking "show on the website" while editing the live special turns it off.
+    if (!makeActive) await db().from("specials").update({ is_active: false }).eq("id", id).throwOnError();
   } else {
     const { data } = await db().from("specials").insert(row).select("id").single().throwOnError();
     savedId = data.id;
