@@ -58,6 +58,8 @@ export type Lead = {
   status: LeadStatus;
   showing_at: string | null;
   last_contacted_at: string | null;
+  /** Set when a team member archives the lead (spam, duplicates). Hidden from the normal lists. */
+  archived_at?: string | null;
 };
 
 export type LeadActivity = {

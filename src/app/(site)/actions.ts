@@ -2,6 +2,7 @@
 
 import { after } from "next/server";
 import { cookies } from "next/headers";
+import { THANKS_COOKIE } from "@/lib/attribution";
 import { redirect } from "next/navigation";
 import { DEMO_MODE, db } from "@/lib/supabase";
 import { ATTR_COOKIE, decodeAttr } from "@/lib/attribution";
@@ -24,7 +25,7 @@ export async function submitLead(_prev: LeadFormState, form: FormData): Promise<
   // Simple spam checks: hidden field must stay empty and a human takes > 2s.
   const startedAt = Number(form.get("t") ?? 0);
   if (form.get("company") || (startedAt && Date.now() - startedAt < 2000)) {
-    redirect(`/thanks?n=${encodeURIComponent(name.split(" ")[0] ?? "")}`);
+    redirect("/thanks");
   }
 
   if (name.length < 2) return { error: "Please enter your name.", fields };
@@ -83,7 +84,12 @@ export async function submitLead(_prev: LeadFormState, form: FormData): Promise<
     );
   }
 
-  redirect(`/thanks?n=${encodeURIComponent(name.split(" ")[0])}`);
+  // The first name rides in a short-lived cookie, not the address, so it never
+  // ends up in a URL that analytics or ad pixels can read.
+  (await cookies()).set(THANKS_COOKIE, encodeURIComponent(name.split(" ")[0].slice(0, 40)) || "-", {
+    path: "/thanks", maxAge: 600, httpOnly: true, sameSite: "lax",
+  });
+  redirect("/thanks");
 }
 
 async function notifyTeam(l: {

@@ -2,6 +2,8 @@
 // the showing form reads it when they submit.
 
 export const ATTR_COOKIE = "ag_attr";
+/** Set for 10 minutes after a showing request; holds the first name for /thanks. */
+export const THANKS_COOKIE = "ag_thanks";
 export const ATTR_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 
 export type Attribution = {

@@ -69,6 +69,8 @@ create table if not exists leads (
   showing_at timestamptz,
   last_contacted_at timestamptz
 );
+-- Added 12/27/2026: archive leads (spam, duplicates) without deleting them
+alter table leads add column if not exists archived_at timestamptz;
 create index if not exists leads_created_at_idx on leads (created_at desc);
 create index if not exists leads_status_idx on leads (status);
 

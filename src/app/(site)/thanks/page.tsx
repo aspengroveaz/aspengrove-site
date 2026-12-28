@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import { MetaEvent } from "@/components/MetaPixel";
 import { property, telHref } from "@/content/property";
+import { THANKS_COOKIE } from "@/lib/attribution";
 
 export const metadata: Metadata = { title: "Pick your showing time", robots: { index: false } };
 
-export default async function Thanks({ searchParams }: PageProps<"/thanks">) {
-  const n = (await searchParams).n;
-  const first = typeof n === "string" ? n.slice(0, 40) : "";
+export default async function Thanks() {
+  const fresh = (await cookies()).get(THANKS_COOKIE)?.value;
+  const first = fresh && fresh !== "-" ? safeDecode(fresh).slice(0, 40) : "";
   const booking = property.bookingUrl;
   const embed = embedUrl(booking);
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-12">
+      {fresh && <MetaEvent name="Lead" />}
       <p className="text-sm font-semibold tracking-[0.2em] text-grove-600 uppercase">Request received</p>
       <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight text-grove-800">
         Thanks{first ? `, ${first}` : ""}!{booking ? " Now pick your showing time." : " We got your request."}
@@ -57,5 +61,13 @@ function embedUrl(url: string): string | null {
     return u.toString();
   } catch {
     return null;
+  }
+}
+
+function safeDecode(v: string) {
+  try {
+    return decodeURIComponent(v);
+  } catch {
+    return "";
   }
 }
