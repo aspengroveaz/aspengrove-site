@@ -1,4 +1,5 @@
 import { Footer, Header, MobileActionBar } from "@/components/site";
+import { MetaPixel } from "@/components/MetaPixel";
 import { DEMO_MODE } from "@/lib/supabase";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -13,6 +14,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <main className="flex-1">{children}</main>
       <Footer />
       <MobileActionBar />
+      <MetaPixel />
     </>
   );
 }

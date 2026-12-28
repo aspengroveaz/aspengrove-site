@@ -17,6 +17,8 @@ export const property = {
     : "",
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL?.trim() || "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Xy3ARNLEkEiLH-af39oze9UdhHvprEaKD5Z70HtsPag9LBfhWzKUGxdkwJAYf7WBVmL7zOEm5", // Yolanda's booking page (from Andrew 12/20; short link calendar.app.google/yK9yvxJap7yBfXJ59)
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://aspengroveaz.com",
+  // Meta (Facebook) Pixel for ad tracking, from Aaron 12/27. Public by nature. Set the env var to "off" to disable.
+  metaPixelId: (process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() || "1534096661907001").replace(/^off$/i, ""),
   // Optional: drop a photo at public/photos/hero.jpg and set this to "/photos/hero.jpg"
   heroImage: "/photos/hero.jpg" as string, // tree-lined street view, Andrew's pick 12/20
 

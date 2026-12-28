@@ -21,6 +21,12 @@ export default function Privacy() {
         parties for their marketing purposes.
       </p>
       <p className="mt-4">
+        This website uses the Meta Pixel, a tool from Meta (Facebook and Instagram) that uses cookies to tell us
+        which pages are visited and whether our ads lead to showing requests. Meta may use this to show you our
+        ads. We do not send Meta your name or phone number. You can control ad settings in your Facebook or
+        Instagram account.
+      </p>
+      <p className="mt-4">
         Our showing calendar is provided by Google. When you book a time, Google&apos;s privacy policy applies to
         the details you enter there.
       </p>
