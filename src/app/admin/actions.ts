@@ -61,6 +61,30 @@ export async function addLeadNote(form: FormData) {
   revalidatePath(`/admin/leads/${id}`);
 }
 
+/** Archive hides a lead from the working lists (it can be restored). */
+export async function archiveLead(form: FormData) {
+  const who = await guard();
+  const id = str(form, "id");
+  const archive = str(form, "archive") !== "0";
+  if (!isId(id)) return;
+  const { error } = await db().from("leads").update({ archived_at: archive ? new Date().toISOString() : null }).eq("id", id);
+  // The archived_at column was added after launch; say so plainly if it isn't there yet.
+  if (error) redirect("/admin?notice=archive-setup");
+  await db().from("lead_activity").insert({ lead_id: id, author: who, kind: "status", body: archive ? "Archived" : "Restored from archive" }).throwOnError();
+  revalidatePath("/admin", "layout");
+  if (str(form, "back") === "list") redirect(archive ? "/admin?notice=archived" : "/admin?view=archived&notice=restored");
+}
+
+/** Delete removes a lead and its notes for good (spam, test entries). */
+export async function deleteLead(form: FormData) {
+  await guard();
+  const id = str(form, "id");
+  if (!isId(id)) return;
+  await db().from("leads").delete().eq("id", id).throwOnError(); // notes go with it (cascade)
+  revalidatePath("/admin", "layout");
+  redirect(`/admin?${str(form, "view") === "archived" ? "view=archived&" : ""}notice=deleted`);
+}
+
 // ---------------------------------------------------------------- Units
 
 export async function saveUnit(form: FormData) {

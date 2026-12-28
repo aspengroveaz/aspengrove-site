@@ -47,8 +47,10 @@ export async function listSpecials(): Promise<Special[]> {
 /** Lead counts per special, to compare offers month to month. */
 export async function leadCountsBySpecial(): Promise<Record<string, number>> {
   if (DEMO_MODE) return {};
-  const { data } = await db().from("leads").select("special_id").not("special_id", "is", null);
+  const { data } = await db().from("leads").select("*").not("special_id", "is", null);
   const counts: Record<string, number> = {};
-  (data ?? []).forEach((r: { special_id: string }) => (counts[r.special_id] = (counts[r.special_id] ?? 0) + 1));
+  ((data ?? []) as Lead[]).forEach((r) => {
+    if (r.special_id && !r.archived_at) counts[r.special_id] = (counts[r.special_id] ?? 0) + 1;
+  });
   return counts;
 }

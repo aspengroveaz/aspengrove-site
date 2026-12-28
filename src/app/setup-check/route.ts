@@ -35,6 +35,8 @@ export async function GET() {
         : "did supabase/schema.sql run?";
       ok(!error, `database table "${table}" is reachable`, error ? `${detail} (${hint})` : "");
     }
+    const { error: aErr } = await db.from("leads").select("archived_at").limit(1);
+    ok(!aErr, "leads can be archived", 'run this in Supabase > SQL Editor: alter table leads add column if not exists archived_at timestamptz; notify pgrst, \'reload schema\';');
     const { data: buckets, error: bErr } = await db.storage.listBuckets();
     ok(!bErr && Boolean(buckets?.some((b) => b.id === "unit-photos")), 'photo storage bucket "unit-photos" exists', "re-run supabase/schema.sql");
   }
