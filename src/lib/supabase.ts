@@ -55,3 +55,16 @@ export async function requireAdmin(): Promise<string> {
   if (!email || !adminEmails().includes(email)) redirect("/admin/login");
   return email;
 }
+
+/** True when "Sign in with Google" is switched on in Supabase (Authentication > Sign In / Providers). */
+export async function googleSignInEnabled(): Promise<boolean> {
+  if (DEMO_MODE) return false;
+  try {
+    const res = await fetch(`${url}/auth/v1/settings`, { headers: { apikey: publishableKey! }, next: { revalidate: 60 } });
+    if (!res.ok) return false;
+    const settings = (await res.json()) as { external?: { google?: boolean } };
+    return Boolean(settings.external?.google);
+  } catch {
+    return false;
+  }
+}
