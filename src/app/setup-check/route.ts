@@ -41,6 +41,10 @@ export async function GET() {
     ok(!bErr && Boolean(buckets?.some((b) => b.id === "unit-photos")), 'photo storage bucket "unit-photos" exists', "re-run supabase/schema.sql");
   }
 
+  if (url && pub) {
+    const g = await fetch(`${url}/auth/v1/settings`, { headers: { apikey: pub }, cache: "no-store" }).then((r) => r.json()).catch(() => null);
+    lines.push(`${g?.external?.google ? "OK " : "-- "}  "Sign in with Google" is ${g?.external?.google ? "on" : "off (optional: turn on Google under Supabase > Authentication > Sign In / Providers)"}`);
+  }
   const admins = (process.env.ADMIN_EMAILS ?? "").split(",").map((s) => s.trim()).filter(Boolean);
   ok(admins.length > 0, `ADMIN_EMAILS lists ${admins.length} team member(s)`, "add the team's emails, comma separated");
   ok(emailConfigured(), "lead alert email (SMTP) is set up", "optional for now: add SMTP_* variables to get lead emails");
